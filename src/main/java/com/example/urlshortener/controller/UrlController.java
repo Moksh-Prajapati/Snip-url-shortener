@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URL;
+import java.util.Map;
 import java.util.Optional;
 
 @RestController
@@ -48,6 +49,27 @@ public class UrlController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
+    @GetMapping("/api/stats/{code}")
+    public ResponseEntity<?> stats(@PathVariable String code) {
+        Optional<UrlMapping> mapping = urlService.getByShortCode(code);
+
+        if (mapping.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+
+        UrlMapping url = mapping.get();
+        return ResponseEntity.ok(Map.of(
+                "shortCode", url.getShortCode(),
+                "originalUrl", url.getOriginalUrl(),
+                "clickCount", url.getClickCount(),
+                "createdAt", url.getCreatedAt()
+        ));
+//        urlService.registerClick(mapping.get());
+
+//        HttpHeaders headers = new HttpHeaders();
+//        headers.setLocation(URI.create(mapping.get().getOriginalUrl()));
+//        return ResponseEntity.status(HttpStatus.FOUND).headers(headers).build(); // 302 redirect
+    }
     @GetMapping("/{code}")
     public ResponseEntity<Void> redirect(@PathVariable String code) {
         Optional<UrlMapping> mapping = urlService.getByShortCode(code);
