@@ -1,0 +1,7 @@
+/home/mokshprajapati/Desktop/Projects/url-shortener/src/main/java/com/example/urlshortener/UrlShortenerApplication.java
+/home/mokshprajapati/Desktop/Projects/url-shortener/src/main/java/com/example/urlshortener/controller/ShortenRequest.java
+/home/mokshprajapati/Desktop/Projects/url-shortener/src/main/java/com/example/urlshortener/controller/ShortenResponse.java
+/home/mokshprajapati/Desktop/Projects/url-shortener/src/main/java/com/example/urlshortener/controller/UrlController.java
+/home/mokshprajapati/Desktop/Projects/url-shortener/src/main/java/com/example/urlshortener/model/UrlMapping.java
+/home/mokshprajapati/Desktop/Projects/url-shortener/src/main/java/com/example/urlshortener/repository/UrlRepository.java
+/home/mokshprajapati/Desktop/Projects/url-shortener/src/main/java/com/example/urlshortener/service/UrlService.java

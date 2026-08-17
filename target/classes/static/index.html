@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snip — URL Shortener</title>
+<style>
+  :root {
+    --bg: #f2f2f0;
+    --card: #ffffff;
+    --pill: #eeeeec;
+    --text-dark: #131313;
+    --text-gray: #8b8b8f;
+    --accent-from: #d8ff4f;
+    --accent-to: #86e02a;
+    --shadow: 0 20px 45px -15px rgba(0,0,0,0.18);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    font-family: -apple-system, "Segoe UI", "Inter", Arial, sans-serif;
+    color: var(--text-dark);
+    padding: 24px;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: #14210a;
+  }
+
+  .brand-name {
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+
+  .eyebrow {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--text-gray);
+  }
+
+  .headline {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 0 0 6px;
+  }
+
+  .subtext {
+    font-size: 14px;
+    color: var(--text-gray);
+    margin: 0 0 28px;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    padding: 22px;
+  }
+
+  .input-row {
+    display: flex;
+    align-items: center;
+    background: var(--pill);
+    border-radius: 999px;
+    padding: 6px 6px 6px 20px;
+    gap: 10px;
+  }
+
+  .input-row input {
+    flex: 1;
+    border: none;
+    background: none;
+    outline: none;
+    font-size: 14px;
+    color: var(--text-dark);
+    min-width: 0;
+    padding: 12px 0;
+  }
+
+  .input-row input::placeholder {
+    color: var(--text-gray);
+  }
+
+  .shorten-btn {
+    flex-shrink: 0;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+    color: #14210a;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 999px;
+    padding: 12px 20px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .shorten-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px -6px rgba(134, 224, 42, 0.55);
+  }
+
+  .shorten-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .error {
+    display: none;
+    font-size: 13px;
+    color: #c14545;
+    margin: 12px 4px 0;
+  }
+
+  .result {
+    display: none;
+    margin-top: 16px;
+    background: var(--pill);
+    border-radius: 20px;
+    padding: 16px 18px;
+  }
+
+  .result-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-gray);
+    margin-bottom: 8px;
+  }
+
+  .result-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .result-link {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .icon-btn {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-dark);
+    transition: background 0.15s ease;
+  }
+
+  .icon-btn:hover {
+    background: #f3f3f1;
+  }
+
+  .footer-row {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 28px;
+  }
+
+  .footer-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-gray);
+    font-size: 12px;
+  }
+
+  .footer-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    box-shadow: 0 6px 16px -8px rgba(0,0,0,0.15);
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="brand">
+    <div class="brand-mark">S</div>
+    <div class="brand-name">Snip</div>
+    <div class="eyebrow">URL Shortener</div>
+  </div>
+
+  <h1 class="headline">Shrink any link<br>down to size.</h1>
+  <p class="subtext">Paste a long URL below — get a short one back instantly.</p>
+
+  <div class="card">
+    <div class="input-row">
+      <input type="text" id="urlInput" placeholder="Paste your long URL...">
+      <button class="shorten-btn" id="shortenBtn">Shorten</button>
+    </div>
+
+    <p class="error" id="errorMsg"></p>
+
+    <div class="result" id="resultBox">
+      <div class="result-label">Your short link</div>
+      <div class="result-row">
+        <a href="#" target="_blank" class="result-link" id="resultLink"></a>
+        <button class="icon-btn" id="copyBtn" title="Copy">⧉</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-row">
+    <div class="footer-item">
+      <div class="footer-icon">↗</div>
+      Visit
+    </div>
+    <div class="footer-item">
+      <div class="footer-icon">⧉</div>
+      Copy
+    </div>
+    <div class="footer-item">
+      <div class="footer-icon">↺</div>
+      New
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Grab references to the elements we need to read from or update.
+  const urlInput = document.getElementById('urlInput');
+  const shortenBtn = document.getElementById('shortenBtn');
+  const errorMsg = document.getElementById('errorMsg');
+  const resultBox = document.getElementById('resultBox');
+  const resultLink = document.getElementById('resultLink');
+  const copyBtn = document.getElementById('copyBtn');
+
+  // Runs when the "Shorten" button is clicked.
+  shortenBtn.addEventListener('click', async () => {
+    const url = urlInput.value.trim();
+
+    // Reset any previous error/result before trying again.
+    errorMsg.style.display = 'none';
+    resultBox.style.display = 'none';
+
+    if (!url) {
+      errorMsg.textContent = 'Please paste a URL first.';
+      errorMsg.style.display = 'block';
+      return;
+    }
+
+    shortenBtn.disabled = true;
+    shortenBtn.textContent = 'Shortening...';
+
+    try {
+      // Call the existing Spring Boot API - same endpoint you tested in Postman.
+      const response = await fetch('http://localhost:8080/api/shorten', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: url })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Something went wrong.');
+      }
+
+      // Show the result pill with the short link.
+      resultLink.textContent = data.shortUrl;
+      resultLink.href = data.shortUrl;
+      resultBox.style.display = 'block';
+
+    } catch (err) {
+      errorMsg.textContent = err.message;
+      errorMsg.style.display = 'block';
+    } finally {
+      shortenBtn.disabled = false;
+      shortenBtn.textContent = 'Shorten';
+    }
+  });
+
+  // Copy the short link to the clipboard.
+  copyBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(resultLink.textContent);
+    copyBtn.textContent = '✓';
+    setTimeout(() => { copyBtn.textContent = '⧉'; }, 1200);
+  });
+
+  // Let pressing Enter in the input trigger the same action as clicking the button.
+  urlInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') shortenBtn.click();
+  });
+</script>
+
+</body>
+</html>
