@@ -75,3 +75,4 @@ Returns a `404`.
 - Add a `GET /api/stats/{code}` endpoint to check click counts
 - Add user accounts + Spring Security so people can manage their own links (see the "v2 with auth" idea from our chat)
 - Add a small frontend (even a single HTML page with a form) instead of using curl
+Snip-url-shortener
